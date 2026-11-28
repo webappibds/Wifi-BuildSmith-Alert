@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · BuildSmith Alert</title>
+<meta name="description" content="Sign in to your BuildSmith Alert console.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/img/logo.svg" alt=""><span>BuildSmith Alert<small>Wi-Fi sonar security</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="/#how">How it works</a>
+      <a class="hide-sm" href="/#features">Features</a>
+      <a class="hide-sm" href="/security">Security</a>
+      <a class="hide-sm" href="/#pricing">Pricing</a>
+      <a href="/login">Sign in</a>
+      <a class="btn btn-primary btn-sm" href="/register">Start free trial</a>
+    </nav>
+  </div>
+</header>
+<main class="auth-page grid-bg">
+<div class="card auth-card">
+  <form id="login-form" novalidate>
+    <h1>Welcome back</h1>
+    <p class="sub">Sign in to your security console.</p>
+    <div id="login-msg" class="notice error-box hidden" role="alert"></div>
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn btn-primary" type="submit" id="login-btn">Sign in securely</button>
+  </form>
+  <form id="mfa-form" class="hidden" novalidate>
+    <h1>Two-factor check</h1>
+    <p class="sub">Enter the 6-digit code from your authenticator app.</p>
+    <div id="mfa-msg" class="notice error-box hidden" role="alert"></div>
+    <div class="field"><label for="code">Authentication code</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></div>
+    <button class="btn btn-primary" type="submit">Verify</button>
+  </form>
+  <div id="demo-box" class="notice mt hidden"><b>Live demo:</b> simulated sensors in a demo office, with an intruder walking through every 45 seconds.<br><button class="btn btn-gold btn-sm mt" id="demo-btn" type="button">Sign in to the demo</button></div>
+  <p class="auth-foot">New here? <a href="/register">Create an organisation</a></p>
+  <div class="lock-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Encrypted session · rate-limited · 2FA ready</div>
+</div>
+</main>
+<footer class="site-footer compact-footer">
+  <div class="skyline" role="img" aria-label="A Scottish castle on its rock above the lamps of Princes Street at night"></div>
+  <div class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="credit">
+            <img src="/img/thistle.svg" alt="">
+            <div>
+              <p class="by">Inspired and Created by <em>BuildSmith</em>, member of the Royal Order of Scotland</p>
+              <p class="origin"><span class="saltire" aria-hidden="true"></span>The idea for this app was born on Princes Street, Edinburgh, UK 🇬🇧</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/#how">How it works</a></li>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/login">Sign in</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Trust</h4>
+          <ul>
+            <li><a href="/security">Security</a></li>
+            <li><a href="/privacy">Privacy notice</a></li>
+            <li><a href="/terms">Terms &amp; acceptable use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        <span>© <span data-year>2026</span> Wi-Fi BuildSmith Alert. All rights reserved.</span>
+        <span class="mono">TLS · AES-256-GCM · scrypt · TOTP 2FA · HMAC-SHA256</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/js/site.js"></script>
+<script src="/js/login.js"></script>
+</body>
+</html>

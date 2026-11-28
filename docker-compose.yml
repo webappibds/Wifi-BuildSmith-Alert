@@ -1,0 +1,33 @@
+# Production: Caddy terminates TLS (automatic Let's Encrypt certificates) and
+# forwards to the app, which is never exposed directly.
+#   1. cp .env.example .env   and fill in APP_SECRET, PUBLIC_ORIGIN, DOMAIN
+#   2. docker compose up -d
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TRUST_PROXY: "1"
+      COOKIE_SECURE: "1"
+    volumes:
+      - bsa-data:/data
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [app]
+
+volumes:
+  bsa-data:
+  caddy-data:

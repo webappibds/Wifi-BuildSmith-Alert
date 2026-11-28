@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuildSmith Alert: Wi-Fi sonar intrusion detection</title>
+<meta name="description" content="Turn the Wi-Fi in your premises into a silent sonar that detects people moving and alerts you instantly. No cameras.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/img/logo.svg" alt=""><span>BuildSmith Alert<small>Wi-Fi sonar security</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="/#how">How it works</a>
+      <a class="hide-sm" href="/#features">Features</a>
+      <a class="hide-sm" href="/security">Security</a>
+      <a class="hide-sm" href="/#pricing">Pricing</a>
+      <a href="/login">Sign in</a>
+      <a class="btn btn-primary btn-sm" href="/register">Start free trial</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero grid-bg">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><span class="dot pulse"></span> Wi-Fi sensing · intrusion alerts</div>
+      <h1>Your Wi-Fi, turned into a <em>silent sonar</em>.</h1>
+      <p class="lead">BuildSmith Alert listens to the radio echoes already filling your building. When someone moves through a protected area, the echoes change, and you know within a second. No cameras or microphones, and nothing to see on the wall.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="/login#demo">Open the live demo</a>
+        <a class="btn" href="/register">Create your organisation</a>
+      </div>
+      <div class="hero-points"><span>Real-time radar</span><span>Signed webhooks</span><span>2FA &amp; audit log</span><span>UK GDPR-minded</span></div>
+    </div>
+    <div class="radar-shell" aria-hidden="true">
+      <div class="radar"></div>
+      <span class="blip b1 red"></span><span class="blip b2"></span><span class="blip b3"></span>
+      <div class="float-card alert"><span class="badge danger"><span class="dot"></span>Intrusion</span><strong>Front Door · motion</strong><span class="muted mono">23:41:07 · severity high</span></div>
+      <div class="float-card shield"><span class="badge gold">Armed</span><strong>Princes Street Office</strong><span class="muted mono">5 sensors online</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-strip"><div class="wrap">
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>AES-256-GCM</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v3a6 6 0 0 1-1 3.5M8 11a4 4 0 0 1 8 0v2a10 10 0 0 1-.6 3.5M5 13v-2a7 7 0 0 1 12.5-4.3M19 11v1a14 14 0 0 1-.5 3.8"/></svg>TOTP 2FA</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M17 6l3 3M15 8l2 2"/></svg>HMAC-signed sensors</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>Strict CSP</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>Full audit trail</span>
+</div></div>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow center">How it works</div>
+      <h2>Like sonar, but with the Wi-Fi you already have</h2>
+      <p>Wi-Fi signals bounce off walls, furniture and people. A sensor measures those reflections many times a second, across dozens of sub-carriers. A human body moving through the room changes them in a way furniture never does.</p>
+    </div>
+    <img class="how-figure" src="/img/how.svg" alt="A router sends Wi-Fi to a sensor; a person in between disturbs the echoes, which the sensor reports">
+    <div class="steps">
+      <div class="card step"><div class="num">01 · LEARN THE QUIET</div><h3>Calibrate</h3><p class="muted">For the first few seconds each sensor learns the baseline echo pattern of the empty space, and it keeps adapting to slow drift.</p></div>
+      <div class="card step"><div class="num">02 · LISTEN FOR ECHOES</div><h3>Detect</h3><p class="muted">Frame-by-frame changes are scored against that baseline. Sustained deviation means movement, and its strength shows how close it is.</p></div>
+      <div class="card step"><div class="num">03 · RAISE THE ALARM</div><h3>Alert</h3><p class="muted">On an armed site the console sounds the alarm, plots the movement on the radar, and sends signed webhooks to your other systems.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="features">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow center">Features</div><h2>Built to be rented, run and trusted</h2><p>Everything a security provider needs to offer Wi-Fi intrusion detection to their own customers.</p></div>
+    <div class="features">
+      <div class="card feature"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 19 5"/><circle cx="12" cy="12" r="1"/></svg></div><h3>Wi-Fi sonar</h3><p>Each sensor listens to the Wi-Fi echoes in its area and learns what "empty" sounds like. Movement bends those echoes, and you see it on a live radar.</p></div><div class="card feature"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></div><h3>Instant intrusion alerts</h3><p>When a site is armed, motion raises an alert in under a second: on screen, with an audible alarm, and by signed webhook to your phone, Slack or alarm centre.</p></div><div class="card feature"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3 3.6M6.6 6.6C3.9 8.3 2 12 2 12s4 6 10 6a9 9 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></div><h3>No cameras, no microphones</h3><p>Only signal-strength patterns are processed. No images, no audio and no identities, which makes it suitable for privacy-sensitive spaces.</p></div><div class="card feature"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/></svg></div><h3>Multi-site, multi-tenant</h3><p>Run many premises from one console. Every customer organisation is isolated from the others, with its own sensors, team and data.</p></div><div class="card feature"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></div><h3>Roles for your team</h3><p>Owners, admins and viewers. Invite staff with one-time links, see who armed or disarmed a site, and acknowledge alerts.</p></div><div class="card feature"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg></div><h3>Works with low-cost hardware</h3><p>Use ESP32-S3 Wi-Fi sensors (about £8 each), or bridge an existing RuView sensing server. Each sensor gets its own signing key.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block grid-bg" id="security">
+  <div class="wrap security-grid">
+    <img src="/img/defence.svg" alt="Concentric layers of defence protecting the data at the centre">
+    <div>
+      <div class="eyebrow">Defence in depth</div>
+      <h2>Security is the product</h2>
+      <p class="muted">An alarm system that can be broken into is worse than none. BuildSmith Alert is built with no third-party runtime dependencies, which keeps the attack surface small, and with layered protections around every request.</p>
+      <ul class="layers">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Encrypted everywhere</b><span>TLS 1.3 in transit with HSTS. Sensor and webhook secrets are encrypted at rest with AES-256-GCM.</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v3a6 6 0 0 1-1 3.5M8 11a4 4 0 0 1 8 0v2a10 10 0 0 1-.6 3.5M5 13v-2a7 7 0 0 1 12.5-4.3M19 11v1a14 14 0 0 1-.5 3.8"/></svg><div><b>Strong sign-in</b><span>scrypt-hashed passwords, TOTP two-factor sign-in, lockout after repeated failures, and rate-limited sign-in.</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Hardened web layer</b><span>Strict Content-Security-Policy, CSRF tokens, SameSite and HttpOnly cookies, clickjacking and MIME-sniffing protection.</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M17 6l3 3M15 8l2 2"/></svg><div><b>Signed sensor traffic</b><span>Every sensor upload is HMAC-SHA256 signed with a timestamp, and replayed requests are rejected.</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg><div><b>Complete audit trail</b><span>Sign-ins, arming, sensor and team changes are recorded with time, person and IP address.</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><div><b>Your data, your rules</b><span>Per-organisation retention, one-click export and full deletion, built with UK GDPR in mind.</span></div></li>
+      </ul>
+      <p class="mt"><a href="/security">Read the security overview →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow center">Straight talk</div><h2>What Wi-Fi sensing can and can't do</h2></div>
+    <div class="limits">
+      <div class="card"><h3><span class="badge ok">Can</span></h3><ul>
+        <li>Detect that a person is moving within range of a sensor, including through interior walls.</li>
+        <li>Show roughly where, based on which sensors see the disturbance and how strongly.</li>
+        <li>Work in darkness, smoke, or where cameras are not acceptable.</li>
+      </ul></div>
+      <div class="card"><h3><span class="badge warn">Can't</span></h3><ul>
+        <li>Identify who someone is, or produce an image of them.</li>
+        <li>Give exact positions. Accuracy depends on how many sensors you have and where they are.</li>
+        <li>Replace a certified alarm system. Use it alongside one, as an extra layer.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="pricing">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow center">Pricing</div><h2>Simple plans for every premises</h2><p>All plans include encryption, 2FA, the audit log and signed webhooks. Prices exclude VAT.</p></div>
+    <div class="pricing">
+      <div class="card plan"><span class="badge">Starter</span><div class="price">£19<small> / month</small></div><p class="muted">A flat, a shop or a small office.</p><ul><li>1 site</li><li>Up to 3 sensors</li><li>3 team members</li><li>30-day alert history</li></ul><a class="btn" href="/register">Start free trial</a></div>
+      <div class="card plan featured"><span class="badge accent">Professional</span><div class="price">£79<small> / month</small></div><p class="muted">Multi-room offices and small estates.</p><ul><li>5 sites</li><li>Up to 16 sensors</li><li>15 team members</li><li>180-day alert history</li></ul><a class="btn btn-primary" href="/register">Start free trial</a></div>
+      <div class="card plan"><span class="badge gold">Enterprise</span><div class="price">Let's talk</div><p class="muted">Security providers and large portfolios.</p><ul><li>100 sites</li><li>Up to 250 sensors</li><li>500 team members</li><li>Up to 2-year history</li></ul><a class="btn btn-gold" href="/register">Contact sales</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="notice"><b>Responsible use.</b> BuildSmith Alert may only be used on premises you own or control, and people who live or work there must be told that Wi-Fi motion sensing is in use. Covert monitoring of people is prohibited. See the <a href="/terms">Acceptable Use Policy</a>.</div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="skyline" role="img" aria-label="A Scottish castle on its rock above the lamps of Princes Street at night"></div>
+  <div class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="credit">
+            <img src="/img/thistle.svg" alt="">
+            <div>
+              <p class="by">Inspired and Created by <em>BuildSmith</em>, member of the Royal Order of Scotland</p>
+              <p class="origin"><span class="saltire" aria-hidden="true"></span>The idea for this app was born on Princes Street, Edinburgh, UK 🇬🇧</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/#how">How it works</a></li>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/login">Sign in</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Trust</h4>
+          <ul>
+            <li><a href="/security">Security</a></li>
+            <li><a href="/privacy">Privacy notice</a></li>
+            <li><a href="/terms">Terms &amp; acceptable use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        <span>© <span data-year>2026</span> Wi-Fi BuildSmith Alert. All rights reserved.</span>
+        <span class="mono">TLS · AES-256-GCM · scrypt · TOTP 2FA · HMAC-SHA256</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/js/site.js"></script>
+</body>
+</html>

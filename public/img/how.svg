@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-label="A router sends Wi-Fi to a sensor; a person in between disturbs the signal echoes, which the sensor reports">
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#93a4c3" text-anchor="middle">
+    <rect x="40" y="90" width="70" height="44" rx="8" fill="#111a2e" stroke="#2dd4bf"/>
+    <path d="M60 90 V70 M90 90 V70" stroke="#2dd4bf" stroke-width="2"/>
+    <text x="75" y="160">Wi-Fi router</text>
+    <rect x="530" y="92" width="70" height="40" rx="8" fill="#111a2e" stroke="#d4a847"/>
+    <circle cx="565" cy="112" r="5" fill="#d4a847"/>
+    <text x="565" y="160">Sensor node</text>
+    <g fill="none" stroke="#2dd4bf" stroke-width="1.6" opacity=".7">
+      <path d="M130 112 L510 112" stroke-dasharray="4 6"/>
+      <path d="M130 100 Q320 20 510 104"/>
+      <path d="M130 124 Q320 200 510 120"/>
+    </g>
+    <g fill="none" stroke="#f43f5e" stroke-width="1.5">
+      <circle cx="330" cy="112" r="26" opacity=".6"/>
+      <circle cx="330" cy="112" r="42" opacity=".3"/>
+    </g>
+    <circle cx="330" cy="92" r="8" fill="#e6edf7"/>
+    <path d="M330 100 V126 M330 108 L318 120 M330 108 L342 118 M330 126 L320 144 M330 126 L340 144" stroke="#e6edf7" stroke-width="3" stroke-linecap="round"/>
+    <text x="330" y="190" fill="#f43f5e">movement bends the echoes</text>
+  </g>
+</svg>

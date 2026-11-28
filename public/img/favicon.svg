@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BuildSmith Alert">
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
+  </defs>
+  <path d="M32 3 L56 11 V30 C56 45 46 56 32 61 C18 56 8 45 8 30 V11 Z" fill="#0b1325" stroke="url(#s)" stroke-width="3"/>
+  <path d="M32 3 L56 11 V30 C56 45 46 56 32 61" fill="none" stroke="#d4a847" stroke-width="1.2" opacity=".7"/>
+  <g fill="none" stroke="#2dd4bf" stroke-linecap="round" stroke-width="3.2">
+    <path d="M19 30 A18 18 0 0 1 45 30"/>
+    <path d="M23.5 35 A11.5 11.5 0 0 1 40.5 35"/>
+  </g>
+  <circle cx="32" cy="41" r="3.6" fill="#f43f5e"/>
+  <circle cx="32" cy="41" r="7" fill="none" stroke="#f43f5e" stroke-width="1.2" opacity=".55"/>
+</svg>

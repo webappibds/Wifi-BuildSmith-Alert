@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console · BuildSmith Alert</title>
+<meta name="description" content="BuildSmith Alert security console">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="console">
+  <aside class="sidebar" aria-label="Console navigation">
+    <a class="brand" href="/app"><img src="/img/logo.svg" alt=""><span>BuildSmith Alert<small>Security console</small></span></a>
+    <a class="side-link" href="#overview" data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 19 5"/><circle cx="12" cy="12" r="1"/></svg><span>Live radar</span></a><a class="side-link" href="#alerts" data-view="alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span>Alerts</span></a><a class="side-link" href="#sensors" data-view="sensors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg><span>Sites & sensors</span></a><a class="side-link" href="#team" data-view="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg><span>Team</span></a><a class="side-link" href="#integrations" data-view="integrations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16.9a4 4 0 1 1-3.8 5M6 16.9a4 4 0 1 0 3.9-5.4L12 8"/><circle cx="12" cy="6" r="3"/><path d="M14 7.7 18 15"/></svg><span>Integrations</span></a><a class="side-link" href="#account" data-view="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v3a6 6 0 0 1-1 3.5M8 11a4 4 0 0 1 8 0v2a10 10 0 0 1-.6 3.5M5 13v-2a7 7 0 0 1 12.5-4.3M19 11v1a14 14 0 0 1-.5 3.8"/></svg><span>My security</span></a><a class="side-link" href="#audit" data-view="audit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Audit log</span></a><a class="side-link" href="#org" data-view="org"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/></svg><span>Organisation</span></a><a class="side-link" href="#platform" data-view="platform" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span>Platform</span></a>
+    <div class="side-foot">
+      <img src="/img/castle.svg" alt="">
+      Inspired and Created by BuildSmith, member of the Royal Order of Scotland.<br>Born on Princes Street, Edinburgh, UK 🇬🇧
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <h1 id="view-title">Live radar</h1>
+      <span id="demo-badge" class="badge gold hidden">Demo</span>
+      <span id="live-badge" class="badge"><span class="dot"></span> Connecting</span>
+      <div class="spacer"></div>
+      <label class="sr" for="site-select">Site</label>
+      <select id="site-select" aria-label="Site"></select>
+      <div class="user-chip"><span class="avatar" id="avatar">?</span><span><span id="user-name"></span><br><span class="faint" id="user-role"></span></span></div>
+      <button class="btn btn-sm btn-ghost" id="logout-btn" type="button">Sign out</button>
+    </header>
+    <div class="content">
+      <div class="intrusion-banner" id="intrusion-banner" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span id="intrusion-text">Intrusion detected</span><span class="spacer"></span></div>
+
+      <section class="view" id="view-overview">
+        <div class="kpis">
+          <div class="card kpi"><span>Status</span><b id="kpi-status">–</b></div>
+          <div class="card kpi"><span>Sensors online</span><b id="kpi-online">–</b></div>
+          <div class="card kpi"><span>Alerts · 24 h</span><b id="kpi-alerts">–</b></div>
+          <div class="card kpi"><span>Moving now</span><b id="kpi-moving">–</b></div>
+        </div>
+        <div class="overview">
+          <div class="card radar-card">
+            <canvas id="radar" width="900" height="900" aria-label="Radar showing sensors and detected movement"></canvas>
+            <div class="radar-legend"><span><i class="lg-accent"></i>Sensor quiet</span><span><i class="lg-danger"></i>Movement</span><span><i class="lg-gold"></i>Estimated position (approx.)</span><span class="faint">Grid: 2 m rings</span></div>
+          </div>
+          <div class="stack">
+            <div class="card arm-card">
+              <img class="shield" src="/img/logo.svg" alt="">
+              <div>
+                <div class="faint mono" id="arm-site">–</div>
+                <div class="arm-state" id="arm-state">–</div>
+                <div class="row mt">
+                  <label class="switch" title="Arm or disarm this site"><input type="checkbox" id="arm-toggle" aria-label="Armed"><span></span></label>
+                  <button class="btn btn-sm" id="recal-btn" type="button">Recalibrate</button>
+                </div>
+              </div>
+            </div>
+            <div class="card"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg> Sensors</h2><div class="sensor-list" id="sensor-live"></div></div>
+            <div class="card"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg> Latest alerts</h2><div id="recent-alerts"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-alerts">
+        <div class="card"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg> Alert history</h2>
+          <div class="table-wrap"><table class="table"><thead><tr><th>When</th><th>Sensor</th><th>Severity</th><th>Peak</th><th>Duration</th><th>Acknowledged</th><th></th></tr></thead><tbody id="alerts-body"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-sensors">
+        <div class="grid-2">
+          <div class="card">
+            <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/></svg> Sites</h2>
+            <div class="table-wrap"><table class="table"><thead><tr><th>Site</th><th>State</th><th>Sensitivity</th><th></th></tr></thead><tbody id="sites-body"></tbody></table></div>
+            <form id="site-form" class="mt admin-only" novalidate>
+              <div class="field"><label for="site-name">New site name</label><input id="site-name" maxlength="80" placeholder="e.g. Head office"></div>
+              <div class="field"><label class="check"><input type="checkbox" id="site-consent"> <span>I confirm we own or control these premises, and that people who use them have been told Wi-Fi motion sensing is in use.</span></label></div>
+              <button class="btn btn-primary btn-sm" type="submit">Add site</button>
+            </form>
+          </div>
+          <div class="card">
+            <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/></svg> Sensitivity</h2>
+            <p class="muted">Higher sensitivity catches smaller movements but raises more false alarms. Recalibrate after moving furniture or sensors.</p>
+            <div class="field"><label for="sens-range">Sensitivity for <span id="sens-site">this site</span>: <b id="sens-val">5</b> / 10</label><input type="range" id="sens-range" min="1" max="10" step="1"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg> Sensors</h2>
+          <div class="table-wrap"><table class="table"><thead><tr><th>Name</th><th>Site</th><th>Position (m)</th><th>Last seen</th><th>ID</th><th></th></tr></thead><tbody id="sensors-body"></tbody></table></div>
+          <form id="sensor-form" class="mt admin-only" novalidate>
+            <div class="row">
+              <div><label for="sensor-name">Sensor name</label><input id="sensor-name" maxlength="60" placeholder="e.g. Back door"></div>
+              <div><label for="sensor-site">Site</label><select id="sensor-site"></select></div>
+              <div><label for="sensor-x">X (m, east +)</label><input id="sensor-x" type="number" step="0.5" value="0"></div>
+              <div><label for="sensor-y">Y (m, north +)</label><input id="sensor-y" type="number" step="0.5" value="0"></div>
+              <button class="btn btn-primary" type="submit">Add sensor</button>
+            </div>
+            <p class="faint mt">Positions are relative to your Wi-Fi router at (0, 0). They are used to plot movement on the radar.</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="view" id="view-team">
+        <div class="card"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg> Members</h2>
+          <div class="table-wrap"><table class="table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>2FA</th><th>Last sign-in</th><th></th></tr></thead><tbody id="team-body"></tbody></table></div>
+        </div>
+        <div class="card owner-only"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M17 6l3 3M15 8l2 2"/></svg> Invite someone</h2>
+          <div class="row"><div><label for="invite-role">Role</label><select id="invite-role"><option value="viewer">Viewer: sees radar and alerts</option><option value="admin">Admin: manages sites, sensors and arming</option></select></div><button class="btn btn-primary" id="invite-btn" type="button">Create invite link</button></div>
+          <div id="invite-out" class="secret-box mt hidden"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-integrations">
+        <div class="card admin-only"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16.9a4 4 0 1 1-3.8 5M6 16.9a4 4 0 1 0 3.9-5.4L12 8"/><circle cx="12" cy="6" r="3"/><path d="M14 7.7 18 15"/></svg> Webhooks</h2>
+          <p class="muted">We POST JSON to your HTTPS endpoint when an intrusion is detected. Verify the <code>X-BSA-Signature</code> header (<code>t=&lt;unix&gt;,v1=HMAC-SHA256(secret, t + "." + body)</code>).</p>
+          <div class="table-wrap"><table class="table"><thead><tr><th>URL</th><th>Last delivery</th><th></th></tr></thead><tbody id="hooks-body"></tbody></table></div>
+          <form id="hook-form" class="row mt" novalidate><div><label for="hook-url">Endpoint URL</label><input id="hook-url" type="url" placeholder="https://example.com/hooks/bsa"></div><button class="btn btn-primary" type="submit">Add webhook</button></form>
+        </div>
+        <div class="card"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg> Connecting sensors</h2>
+          <p class="muted">Sensors send signed batches of Wi-Fi channel measurements to <code>POST /api/ingest</code>. Use the bundled bridge for an ESP32 or RuView sensing server, or the simulator to test.</p>
+          <pre class="code" id="ingest-example"></pre>
+        </div>
+      </section>
+
+      <section class="view" id="view-account">
+        <div class="grid-2">
+          <div class="card"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v3a6 6 0 0 1-1 3.5M8 11a4 4 0 0 1 8 0v2a10 10 0 0 1-.6 3.5M5 13v-2a7 7 0 0 1 12.5-4.3M19 11v1a14 14 0 0 1-.5 3.8"/></svg> Two-factor sign-in</h2>
+            <p id="totp-state" class="muted"></p>
+            <div id="totp-setup" class="hidden">
+              <p class="muted">Add this key to your authenticator app (Google Authenticator, Authy, 1Password and others), then enter the 6-digit code.</p>
+              <div class="secret-box" id="totp-secret"></div>
+              <p class="faint mt mono" id="totp-uri"></p>
+              <div class="row"><div><label for="totp-code">Code</label><input id="totp-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div><button class="btn btn-primary" id="totp-enable" type="button">Turn on</button></div>
+            </div>
+            <div class="row mt">
+              <button class="btn btn-primary" id="totp-start" type="button">Set up 2FA</button>
+            </div>
+            <form id="totp-off" class="hidden mt" novalidate>
+              <div class="row"><div><label for="off-pw">Password</label><input id="off-pw" type="password" autocomplete="current-password"></div><div><label for="off-code">Code</label><input id="off-code" inputmode="numeric" maxlength="6"></div><button class="btn btn-danger" type="submit">Turn off</button></div>
+            </form>
+          </div>
+          <div class="card"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Password</h2>
+            <form id="pw-form" novalidate>
+              <div class="field"><label for="pw-cur">Current password</label><input id="pw-cur" type="password" autocomplete="current-password"></div>
+              <div class="field"><label for="pw-new">New password (12+ characters)</label><input id="pw-new" type="password" autocomplete="new-password"></div>
+              <button class="btn btn-primary" type="submit">Change password</button>
+            </form>
+            <hr class="faint mt">
+            <button class="btn btn-sm mt" id="logout-all" type="button">Sign out all other sessions</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-audit">
+        <div class="card"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg> Audit log</h2>
+          <div class="table-wrap"><table class="table"><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Detail</th><th>IP</th></tr></thead><tbody id="audit-body"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-org">
+        <div class="grid-2">
+          <div class="card"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/></svg> Organisation</h2>
+            <form id="org-form" novalidate>
+              <div class="field"><label for="org-name">Name</label><input id="org-name" maxlength="80"></div>
+              <div class="field"><label for="org-ret">Keep alerts for (days)</label><input id="org-ret" type="number" min="1"></div>
+              <button class="btn btn-primary owner-only" type="submit">Save</button>
+            </form>
+          </div>
+          <div class="card"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/></svg> Plan</h2>
+            <p><span class="badge accent" id="plan-name"></span></p>
+            <ul class="muted" id="plan-limits"></ul>
+            <p class="faint">To change plan, contact your BuildSmith account manager.</p>
+          </div>
+        </div>
+        <div class="card owner-only"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg> Your data</h2>
+          <p class="muted">Download everything we hold for your organisation as JSON, or delete the organisation permanently.</p>
+          <div class="row"><button class="btn" id="export-btn" type="button">Export data</button></div>
+          <form id="delete-org" class="row mt" novalidate><div><label for="del-pw">Password to confirm deletion</label><input id="del-pw" type="password" autocomplete="current-password"></div><button class="btn btn-danger" type="submit">Delete organisation</button></form>
+        </div>
+      </section>
+
+      <section class="view" id="view-platform">
+        <div class="card"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg> Tenants</h2>
+          <div class="table-wrap"><table class="table"><thead><tr><th>Organisation</th><th>Members</th><th>Sensors</th><th>Created</th><th>Plan</th></tr></thead><tbody id="platform-body"></tbody></table></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<dialog id="secret-dialog">
+  <h2>Save this secret now</h2>
+  <p class="muted" id="secret-intro"></p>
+  <div class="secret-box" id="secret-value"></div>
+  <pre class="code mt" id="secret-help"></pre>
+  <form method="dialog" class="mt"><button class="btn btn-primary">I have stored it safely</button></form>
+</dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="/js/site.js"></script>
+<script src="/js/console.js"></script>
+</body>
+</html>
