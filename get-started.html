@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started · BuildSmith Alert</title>
+<meta name="description" content="Run BuildSmith Alert on your own Wi-Fi: laptop mode, ESP32 sensors, or a hosted service for your customers.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/logo.svg" alt=""><span>BuildSmith Alert<small>Wi-Fi sonar security</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="index.html#how">How it works</a>
+      <a class="hide-sm" href="index.html#features">Features</a>
+      <a class="hide-sm" href="security.html">Security</a>
+      <a class="hide-sm" href="index.html#pricing">Pricing</a>
+      <a href="get-started.html">Sign in</a>
+      <a class="btn btn-primary btn-sm" href="get-started.html">Start free trial</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc">
+<div class="eyebrow">Get started</div>
+<h1>Run BuildSmith Alert on your own Wi-Fi</h1>
+<p>BuildSmith Alert runs on your own computer or server, so your sensing data never leaves your hands. Pick the route that suits you. All three take a few minutes.</p>
+
+<div class="notice mt" id="demo"><b>Live demo:</b> run <code>npm run dev</code> (step 1 below, without a Wi-Fi reading) and choose <b>Open the live demo</b>. Five simulated sensors in a Princes Street office see an intruder walk through every 45 seconds.</div>
+
+<h2>1 · Try it with just your laptop</h2>
+<p>Your laptop measures its own Wi-Fi signal to the router. When someone walks through that path, the signal wobbles and you get an alert. You need Node.js 22 or newer from nodejs.org.</p>
+<pre class="code">git clone https://github.com/webappibds/Wifi-BuildSmith-Alert.git
+cd Wifi-BuildSmith-Alert
+npm run try-laptop            # on Wi-Fi, not a cable
+# no Wi-Fi reading? explore with a fake signal:
+npm run try-laptop -- --simulate</pre>
+<p>Open <code>http://localhost:8080</code>, sign in with the details it prints, switch the site to <b>ARMED</b>, and walk between the laptop and your router.</p>
+
+<h2>2 · Cover your home or office with ESP32 sensors</h2>
+<p>For real multi-room coverage, use ESP32-S3 boards (about £8 each). They report detailed channel data (CSI) through a RuView sensing server, and the bundled bridge forwards it to BuildSmith Alert with signed uploads.</p>
+<pre class="code">npm run bridge:ruview -- --url http://localhost:8080 --id &lt;sensor id&gt; --secret &lt;key&gt; \
+  --ruview http://127.0.0.1:3000 --ruview-token "$RUVIEW_API_TOKEN" --node 0</pre>
+
+<h2>3 · Host it for your customers</h2>
+<p>Run it as a service you rent out. Each customer organisation is isolated, with its own sites, sensors, team and data. Caddy provides HTTPS automatically.</p>
+<pre class="code">cp .env.example .env      # APP_SECRET, PUBLIC_ORIGIN, DOMAIN, PLATFORM_ADMIN_EMAILS
+docker compose up -d</pre>
+
+<p class="mt"><a class="btn btn-primary" href="https://github.com/webappibds/Wifi-BuildSmith-Alert">View the source on GitHub</a></p>
+</main>
+<footer class="site-footer compact-footer">
+  <div class="skyline" role="img" aria-label="A Scottish castle on its rock above the lamps of Princes Street at night"></div>
+  <div class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="credit">
+            <img src="img/thistle.svg" alt="">
+            <div>
+              <p class="by">Inspired and Created by <em>BuildSmith</em>, member of the Royal Order of Scotland</p>
+              <p class="origin"><span class="saltire" aria-hidden="true"></span>The idea for this app was born on Princes Street, Edinburgh, UK 🇬🇧</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="index.html#how">How it works</a></li>
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="index.html#pricing">Pricing</a></li>
+            <li><a href="get-started.html">Sign in</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Trust</h4>
+          <ul>
+            <li><a href="security.html">Security</a></li>
+            <li><a href="privacy.html">Privacy notice</a></li>
+            <li><a href="terms.html">Terms &amp; acceptable use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        <span>© <span data-year>2026</span> Wi-Fi BuildSmith Alert. All rights reserved.</span>
+        <span class="mono">TLS · AES-256-GCM · scrypt · TOTP 2FA · HMAC-SHA256</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>

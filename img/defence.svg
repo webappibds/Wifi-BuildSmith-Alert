@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-label="Layers of defence around your sensor data">
+  <defs>
+    <radialGradient id="c" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".35"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="180" cy="180" r="170" fill="url(#c)"/>
+  <g fill="none" stroke-width="2">
+    <polygon points="180,18 320,99 320,261 180,342 40,261 40,99" stroke="#1f3b63"/>
+    <polygon points="180,48 294,114 294,246 180,312 66,246 66,114" stroke="#23507d"/>
+    <polygon points="180,78 268,129 268,231 180,282 92,231 92,129" stroke="#1b6e8f"/>
+    <polygon points="180,108 242,144 242,216 180,252 118,216 118,144" stroke="#2dd4bf"/>
+  </g>
+  <g><circle cx="180" cy="18" r="3" fill="#2dd4bf" opacity=".7"/><circle cx="320" cy="99" r="3" fill="#2dd4bf" opacity=".7"/><circle cx="320" cy="261" r="3" fill="#2dd4bf" opacity=".7"/><circle cx="180" cy="342" r="3" fill="#2dd4bf" opacity=".7"/><circle cx="40" cy="261" r="3" fill="#2dd4bf" opacity=".7"/><circle cx="40" cy="99" r="3" fill="#2dd4bf" opacity=".7"/><circle cx="180" cy="48" r="3" fill="#2dd4bf" opacity=".7"/><circle cx="294" cy="114" r="3" fill="#2dd4bf" opacity=".7"/><circle cx="294" cy="246" r="3" fill="#2dd4bf" opacity=".7"/><circle cx="180" cy="312" r="3" fill="#2dd4bf" opacity=".7"/><circle cx="66" cy="246" r="3" fill="#2dd4bf" opacity=".7"/><circle cx="66" cy="114" r="3" fill="#2dd4bf" opacity=".7"/><circle cx="180" cy="78" r="3" fill="#2dd4bf" opacity=".7"/><circle cx="268" cy="129" r="3" fill="#2dd4bf" opacity=".7"/><circle cx="268" cy="231" r="3" fill="#2dd4bf" opacity=".7"/><circle cx="180" cy="282" r="3" fill="#2dd4bf" opacity=".7"/><circle cx="92" cy="231" r="3" fill="#2dd4bf" opacity=".7"/><circle cx="92" cy="129" r="3" fill="#2dd4bf" opacity=".7"/></g>
+  <g stroke="#2dd4bf" stroke-opacity=".25" stroke-dasharray="3 5"><path d="M180 18 V108 M320 99 L242 144 M320 261 L242 216 M180 342 V252 M40 261 L118 216 M40 99 L118 144"/></g>
+  <path d="M180 150 L206 159 V178 C206 194 195 205 180 210 C165 205 154 194 154 178 V159 Z" fill="#0b1325" stroke="#d4a847" stroke-width="2"/>
+  <rect x="170" y="175" width="20" height="16" rx="2" fill="#d4a847"/>
+  <path d="M174 175 V170 a6 6 0 0 1 12 0 V175" fill="none" stroke="#d4a847" stroke-width="2.4"/>
+</svg>
