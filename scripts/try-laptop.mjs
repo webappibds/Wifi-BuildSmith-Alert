@@ -58,14 +58,6 @@ if (!user) {
 const sensor = db.get("SELECT s.* FROM sensors s WHERE s.org_id = ? ORDER BY (s.name = 'This laptop') DESC, s.created_at LIMIT 1", user.org_id);
 if (!sensor) { console.error('No sensor found in your organisation. Add one in the console, then run this again.'); process.exit(1); }
 
-console.log('\n┌──────────────────────────────────────────────────────────────');
-console.log(`│  BuildSmith Alert, laptop mode: open ${url}`);
-if (existsSync(loginFile)) for (const line of readFileSync(loginFile, 'utf8').trim().split('\n').slice(1)) console.log(`│  ${line}`);
-else console.log(`│  Sign in as ${email} (password from your first run)`);
-console.log('│  Then press ARMED on the Live radar and walk between this laptop and your router.');
-console.log(`│  Login details are saved in ${loginFile}`);
-console.log('└──────────────────────────────────────────────────────────────\n');
-
 // ---- stream this laptop's signal ----
 let sensorRun;
 try {
@@ -75,4 +67,13 @@ try {
   server.kill();
   process.exit(1);
 }
+// Only now that the signal is being read, show where to sign in.
+console.log('\n┌──────────────────────────────────────────────────────────────');
+console.log(`│  BuildSmith Alert, laptop mode: open ${url}`);
+if (existsSync(loginFile)) for (const line of readFileSync(loginFile, 'utf8').trim().split('\n').slice(1)) console.log(`│  ${line}`);
+else console.log(`│  Sign in as ${email} (password from your first run)`);
+console.log('│  Then press ARMED on the Live radar and walk between this laptop and your router.');
+console.log(`│  Login details are saved in ${loginFile}`);
+console.log('└──────────────────────────────────────────────────────────────\n');
+
 for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { sensorRun.stop(); server.kill(); process.exit(0); });
