@@ -333,7 +333,10 @@ async function rotate(s) {
 }
 
 function ingestHelp(id, secret) {
-  return `# Simulated sensor (from the project folder):
+  return `# This laptop as the sensor (uses its own Wi-Fi signal strength, no extra hardware):
+npm run laptop -- --url ${location.origin} --id ${id} --secret ${secret}
+
+# Simulated sensor (from the project folder):
 npm run sensor:sim -- --url ${location.origin} --id ${id} --secret ${secret}
 
 # Bridge a RuView / ESP32 sensing server:
@@ -378,6 +381,7 @@ X-Timestamp:  <unix seconds>
 X-Signature:  hex(HMAC-SHA256(sensor_secret, X-Timestamp + "." + raw_body))
 
 {"frames":[{"amps":[18.2, 19.7, 21.0, … one amplitude per sub-carrier …]}]}
+   or, laptop mode (signal strength only):  {"frames":[{"rssi":-56},{"rssi":-55}]}
 
 # Up to 100 frames per request, 8–1024 sub-carriers each, ~10 frames/s per sensor.
 # Requests older than 60 s, or replayed, are rejected.`;

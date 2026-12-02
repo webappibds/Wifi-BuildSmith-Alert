@@ -530,9 +530,14 @@ export function createApp({ db, engine }) {
     if (!frames.length || frames.length > 100) throw bad('frames must hold 1–100 frames');
     let last;
     for (const f of frames) {
+      if (f && typeof f.rssi === 'number') {
+        if (!Number.isFinite(f.rssi) || f.rssi < -120 || f.rssi > 0) throw bad('rssi must be a dBm value between -120 and 0');
+        last = engine.ingest(sensor, f.rssi);
+        continue;
+      }
       const amps = f?.amps;
       if (!Array.isArray(amps) || amps.length < 8 || amps.length > 1024 || !amps.every((v) => typeof v === 'number' && Number.isFinite(v))) {
-        throw bad('each frame needs amps: 8–1024 finite numbers');
+        throw bad('each frame needs amps (8–1024 finite numbers) or rssi (dBm)');
       }
       last = engine.ingest(sensor, amps);
     }

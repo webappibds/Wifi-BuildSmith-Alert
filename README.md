@@ -27,10 +27,30 @@ Requires Node.js ≥ 22.13. There are no npm packages to install.
 
 ```bash
 npm run dev            # demo mode: http://localhost:8080
-npm test               # 11 tests: detector, crypto, TOTP, tenant isolation, CSRF, ingest, lockout
+npm test               # 14 tests: detectors (CSI + RSSI), Wi-Fi parsers, crypto, TOTP, tenant isolation, CSRF, ingest, lockout
 ```
 
 Open http://localhost:8080 and choose **Open the live demo**, or sign in as `demo@buildsmith.local` / `Edinburgh-Demo-2026`. Five simulated sensors in the "Princes Street Office" see an intruder walk through every 45 seconds.
+
+## Try it on your own Wi-Fi right now (laptop mode, no hardware)
+
+Your laptop can act as a coarse sensor using its own Wi-Fi signal strength to the router:
+
+```bash
+npm run try-laptop                # Windows, macOS or Linux, on Wi-Fi (not a cable)
+npm run try-laptop -- --simulate  # no Wi-Fi reading, fake signal to explore the app
+```
+
+This one command starts the app on http://localhost:8080 (reachable from this computer only). On first run it creates your account, a "Home" site and a "This laptop" sensor, then streams the laptop's signal into it. The login details are printed and saved in `data/laptop-login.txt`. Sign in, switch the site to **ARMED**, and walk between the laptop and your router.
+
+How it works, and its limits:
+- It reads the signal strength (RSSI, in dBm) 5 times a second: from `/proc/net/wireless`, `iw` or `nmcli` on Linux, `airport`, CoreWLAN or `system_profiler` on macOS, and `netsh` on Windows. It also pings your router in the background to keep the reading fresh.
+- A still room wobbles by about 1 dB. A person crossing the path between laptop and router causes swings of several dB. The `RssiDetector` in `src/detector.js` scores those swings against a calibrated quiet baseline.
+- It covers one path, from the laptop to the router. Movement elsewhere in the house may not register, and the laptop shouldn't move while armed.
+- On many Windows drivers the reading updates only every few seconds, so expect weaker results there. On newer macOS without Xcode Command Line Tools it falls back to a slow reading (every 2 s).
+- For real coverage of several rooms, use ESP32-S3 sensors (see below).
+
+You can also add laptop mode to any sensor: `npm run laptop -- --url <app url> --id <sensor id> --secret <secret>`.
 
 ## Connecting real sensors
 
@@ -45,6 +65,7 @@ Add a sensor in **Sites & sensors** to get its ID and secret (shown once). Then:
 
 | Hardware | How |
 | --- | --- |
+| Just this laptop | `npm run try-laptop` (see above) |
 | Nothing yet | `npm run sensor:sim -- --url http://localhost:8080 --id <id> --secret <secret>` |
 | ESP32-S3 CSI node(s) running a [RuView](https://github.com/ruvnet/RuView) sensing server | `npm run bridge:ruview -- --url https://alert.example.com --id <id> --secret <secret> --ruview http://127.0.0.1:3000 --ruview-token $RUVIEW_API_TOKEN --node 0` (one bridge per node) |
 | Your own firmware | Sign and POST as above. Any device that can report per-sub-carrier amplitudes works. |
@@ -83,7 +104,8 @@ src/
   simulator.js   synthetic CSI and walker for demo and tests
   seed.js        demo organisation
 public/          landing page, console (app.html + js/console.js), legal pages, SVG artwork
-bridge/          sensor simulator and RuView/ESP32 bridge
+bridge/          laptop Wi-Fi sensor, sensor simulator, RuView/ESP32 bridge
+scripts/         try-laptop: one-command local setup
 test/            node:test suites
 ```
 

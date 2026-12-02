@@ -4,12 +4,16 @@
   "description": "Wi-Fi sonar intrusion alerting: detect people moving inside a Wi-Fi area from channel-state changes, as a multi-tenant service.",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning src/server.js",
     "dev": "DEMO_MODE=1 COOKIE_SECURE=0 node --disable-warning=ExperimentalWarning --watch src/server.js",
     "test": "node --disable-warning=ExperimentalWarning --test 'test/*.test.js'",
     "sensor:sim": "node bridge/sim-sensor.mjs",
-    "bridge:ruview": "node bridge/ruview-bridge.mjs"
+    "bridge:ruview": "node bridge/ruview-bridge.mjs",
+    "laptop": "node bridge/laptop-sensor.mjs",
+    "try-laptop": "node --disable-warning=ExperimentalWarning scripts/try-laptop.mjs"
   }
 }

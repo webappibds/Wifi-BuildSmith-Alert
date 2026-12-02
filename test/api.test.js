@@ -74,6 +74,10 @@ test('full tenant flow: isolation, CSRF, roles, signed ingest and alerts', async
   assert.equal(alerts[0].sensorName, 'Door');
   assert.deepEqual((await b.req('/api/alerts')).data, [], 'other tenant sees no alerts');
 
+  // laptop mode: the same sensor can report RSSI instead of CSI
+  assert.equal((await ingest(app.base, sensor.id, secret, [{ rssi: -55 }, { rssi: -56 }])).status, 200);
+  assert.equal((await ingest(app.base, sensor.id, secret, [{ rssi: 12 }])).status, 400);
+
   // roles: a viewer cannot add sensors or arm
   const inv = (await a.req('/api/team/invites', { method: 'POST', body: { role: 'viewer' } })).data;
   const token = new URL(inv.link).hash.split('=')[1];

@@ -3,7 +3,7 @@
 // see each other's data.
 import { lookup } from 'node:dns/promises';
 import { isIP } from 'node:net';
-import { LinkDetector, estimatePosition, sensitivityToThreshold, severityFor } from './detector.js';
+import { LinkDetector, RssiDetector, estimatePosition, severityFor } from './detector.js';
 import { decrypt, hmacHex, newId } from './security.js';
 import { config } from './config.js';
 
@@ -22,11 +22,16 @@ export class Engine {
 
   stop() { clearInterval(this.tick); clearInterval(this.heartbeat); }
 
-  link(sensor) {
+  /** @param {'csi'|'rssi'} kind which detector the incoming samples need */
+  link(sensor, kind = 'csi') {
     let l = this.links.get(sensor.id);
-    const site = this.db.get('SELECT sensitivity FROM sites WHERE id = ?', sensor.site_id);
-    if (!l) {
-      l = { det: new LinkDetector({ sensitivity: site?.sensitivity ?? 5 }), sensor, state: null, lastAlertAt: 0, openAlertId: null };
+    if (!l || l.kind !== kind) {
+      const site = this.db.get('SELECT sensitivity FROM sites WHERE id = ?', sensor.site_id);
+      const sensitivity = site?.sensitivity ?? 5;
+      l = {
+        kind, sensor, state: null, lastAlertAt: l?.lastAlertAt ?? 0, openAlertId: null,
+        det: kind === 'rssi' ? new RssiDetector({ sensitivity }) : new LinkDetector({ sensitivity }),
+      };
       this.links.set(sensor.id, l);
     }
     l.sensor = sensor;
@@ -43,10 +48,13 @@ export class Engine {
     for (const l of this.links.values()) if (l.sensor.site_id === siteId) l.det.reset();
   }
 
-  /** Feed one frame of sub-carrier amplitudes from a sensor. */
-  ingest(sensor, amps, now = Date.now()) {
-    const l = this.link(sensor);
-    const r = l.det.push(amps);
+  /**
+   * Feed one frame from a sensor: an array of sub-carrier amplitudes (CSI)
+   * or a single RSSI reading in dBm (laptop mode).
+   */
+  ingest(sensor, sample, now = Date.now()) {
+    const l = this.link(sensor, typeof sample === 'number' ? 'rssi' : 'csi');
+    const r = l.det.push(sample);
     l.state = { ...r, at: now };
     this.dirtyOrgs.add(sensor.org_id);
 
@@ -54,7 +62,7 @@ export class Engine {
       const site = this.db.get('SELECT id, armed, sensitivity, name FROM sites WHERE id = ? AND org_id = ?', sensor.site_id, sensor.org_id);
       if (site?.armed && now - l.lastAlertAt > ALERT_COOLDOWN_MS) {
         const id = newId();
-        const severity = severityFor(r.peak, sensitivityToThreshold(site.sensitivity));
+        const severity = severityFor(r.peak, l.det.threshold);
         this.db.run(
           `INSERT INTO alerts (id, org_id, site_id, sensor_id, sensor_name, severity, peak, started_at)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -88,6 +96,7 @@ export class Engine {
       const online = !!st && now - st.at < 5000;
       (bySite[s.site_id] ??= []).push({
         id: s.id, name: s.name, x: s.pos_x, y: s.pos_y, online,
+        mode: this.links.get(s.id)?.kind || null,
         calibrating: online ? st.calibrating : false,
         motion: online ? st.motion : false,
         level: online ? st.level : 0,
