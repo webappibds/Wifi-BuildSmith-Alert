@@ -372,3 +372,4 @@ hr { border: 0; border-top: 1px solid var(--line); }
   .nav { gap: .8rem; }
   .site-header .wrap { gap: .6rem; }
 }
+[id] { scroll-margin-top: 84px; }

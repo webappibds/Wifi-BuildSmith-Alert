@@ -109,6 +109,12 @@ scripts/         try-laptop: one-command local setup
 test/            node:test suites
 ```
 
+## Public landing page (GitHub Pages)
+
+`.github/workflows/pages.yml` builds the marketing pages (landing, security, privacy, terms, get started) with `scripts/build-pages.mjs` and publishes them to the `gh-pages` branch on every push to `main` that touches `public/`. The site is served at **https://webappibds.github.io/Wifi-BuildSmith-Alert/**.
+
+GitHub Pages has no backend, so "Sign in" and "Start free trial" lead to the Get started page. Once you host the app, set a repository variable `APP_URL` (Settings → Secrets and variables → Actions → Variables), for example `https://alert.example.com`, and the buttons will point at it.
+
 ## Responsible use
 
 Use this only on premises you own or control, and tell the people there that Wi-Fi motion sensing is in use. Covert monitoring of people is prohibited by the Acceptable Use Policy, and in the UK it is likely unlawful under UK GDPR.
